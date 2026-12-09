@@ -1,0 +1,124 @@
+method: "our method"
+version: 1
+dataset:
+  root: datasets/data/FAIR-CSAR
+  train_stats_path: datasets/data/train_stats.json
+  image_size: 224
+  amplitude_mode: log_amplitude
+  validation_folds: 5
+  validation_fold: 0
+  split_seed: 17
+  geometry_mode: legacy
+  support_prior_manifest: datasets/data/prior_manifest.csv
+  class_balanced_sampler: true
+knowledge:
+  path: knowledge/aircraft_probabilistic_prototypes.yaml
+  likelihood_variance_floor: 1.0e-06
+  reasoning_attribute_names:
+  - length_norm
+  - wingspan_norm
+  - wingspan_to_length_ratio_norm
+  - fuselage_width_norm
+  - wing_sweep_norm
+  - tail_span_norm
+  - engine_count
+  - body_size_group
+  - body_type
+observation:
+  use_attitude_angle_deg: true
+  attitude_encoding:
+  - sin
+  - cos
+  use_incidence_angle_deg: true
+  use_polarization: false
+  polarization_order:
+  - HH
+  - VV
+  - __UNK__
+  use_platform_velocity_mps: false
+  use_prf_hz: false
+  use_look_direction: false
+  use_scale: false
+model:
+  visual_variant: pure_vit
+  feature_dim: 768
+  observation_dim: 64
+  polarization_embedding_dim: 8
+  attribute_hidden_dim: 512
+  attribute_logvar_min: -6.0
+  attribute_logvar_max: 2.0
+  attribute_variance_floor: 1.0e-06
+  visibility_floor: 0.05
+  candidate_topk: 3
+  condition_prototype_mean: false
+  gate_hidden_dim: 32
+  reasoning_enabled: true
+  observation_conditioning_enabled: true
+  fixed_gate: 0.3
+  divide_prototype_variance_by_visibility: false
+support_attention:
+  enabled: true
+  variant: R4
+  epsilon: 0.0001
+  beta_mode: fixed
+  beta: 0.5
+  alpha: 0.5
+  lambda_out: 0.0
+  multiscale_28: true
+training:
+  seed: 17
+  batch_size: 32
+  num_workers: 4
+  epochs_frozen_visual: 0
+  epochs_joint: 30
+  lr_visual: 1.0e-06
+  lr_new_modules: 1.0e-05
+  weight_decay: 0.05
+  gradient_clip_norm: 1.0
+  mixed_precision: bf16
+  save_last_checkpoint: false
+  observe_test_each_epoch: true
+  learning_rate_schedule:
+    type: warmup_cosine
+    warmup_epochs: 3
+  train_full_network: true
+  initialization: imagenet
+  early_stopping_patience: 8
+  min_epochs: 15
+  lr_attention_queries: 0.0001
+  lr_visual_classifier: 0.0001
+loss:
+  lambda_visual: 0.2
+  lambda_attribute: 0.3
+  lambda_rank: 0.0
+  lambda_intervention: 0.0
+  lambda_gate_corrupt: 0.0
+  lambda_calibration: 0.0
+  rank_margin: 0.2
+  intervention_margin: 0.1
+  attribute_variance_regularizer: 0.001
+  categorical_weight: 1.0
+  lambda_attribute_continuous: 0.1
+  lambda_attribute_categorical: 0.3
+intervention:
+  enabled: false
+  training_modes:
+  - shuffled
+  - partial
+  - partial_missing
+  partial_attributes:
+  - length_norm
+  - wingspan_to_length_ratio_norm
+  - fuselage_width_norm
+  - wing_sweep_norm
+  - tail_span_norm
+  - body_size_group
+  attribute_masking_probability: 0.25
+evaluation:
+  output_root: results
+  debug_samples: 20
+  ece_bins: 15
+svg_experiment:
+  score_scale: 1.0
+  attribute_dropout: 0.1
+  zero_visual_head: true

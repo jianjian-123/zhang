@@ -1,0 +1,10 @@
+attribute,type,valid_samples,reference,mae,rmse,correct_0_15,hit_rate_0_15,accuracy,macro_f1
+length_norm,continuous,1904,true_family_prototype_mean,0.11662053621663641,0.1800564800572809,1410,0.740546218487395,,
+wingspan_norm,continuous,1904,true_family_prototype_mean,0.1522098072655812,0.20851200232797787,1169,0.6139705882352942,,
+wingspan_to_length_ratio_norm,continuous,1904,true_family_prototype_mean,0.0562690065531921,0.07983467326014142,1777,0.9332983193277311,,
+fuselage_width_norm,continuous,1904,true_family_prototype_mean,0.1897083070293507,0.22921110321040214,805,0.4227941176470588,,
+wing_sweep_norm,continuous,1904,true_family_prototype_mean,0.15114002958323589,0.1893163747704043,1282,0.6733193277310925,,
+tail_span_norm,continuous,1904,true_family_prototype_mean,0.02363656392367948,0.030208961994246778,1904,1.0,,
+engine_count,categorical,1904,true_family_prototype_category,,,,,0.9758403361344538,0.7846895127587393
+body_size_group,categorical,1904,true_family_prototype_category,,,,,0.8088235294117647,0.6485587263414797
+body_type,categorical,1904,true_family_prototype_category,,,,,0.8728991596638656,0.8395538395538396

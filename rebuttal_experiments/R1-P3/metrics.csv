@@ -1,0 +1,2 @@
+experiment,name,checkpoint,checkpoint_sha256,selected_epoch,test_samples,test_accuracy,test_balanced_accuracy,test_macro_f1,training_record_test_macro_f1,predictions_file
+R1-P3,uniform_multivariate,rebuttal_experiments/R1-P3/uniform_multivariate.pt,322a63627934b37347669a521e0d387e6c992d6780e412736cd8f4c0132cef03,15,1904,0.6712185144424438,0.5973890145301095,0.5844047854165332,0.5844047854165332,rebuttal_experiments/R1-P3/uniform_multivariate_predictions.csv

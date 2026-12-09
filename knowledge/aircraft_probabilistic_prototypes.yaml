@@ -1,0 +1,454 @@
+# Aircraft attribute prototypes on FAIR-CSAR.
+# Source prototype data version 1.1.0. The values supervise aircraft families.
+# Continuous means and bounds are normalized to [0, 1].
+# Class and attribute orders define tensor indices. Category indices follow category order.
+version: 1
+class_names:
+- Airbus_A220
+- Airbus_A320
+- Airbus_A330
+- Boeing737
+- Boeing747
+- Boeing767
+- Boeing777
+attribute_order:
+- length_norm
+- wingspan_norm
+- wingspan_to_length_ratio_norm
+- fuselage_width_norm
+- wing_sweep_norm
+- tail_span_norm
+- engine_count
+- body_size_group
+- body_type
+continuous_attribute_order:
+- length_norm
+- wingspan_norm
+- wingspan_to_length_ratio_norm
+- fuselage_width_norm
+- wing_sweep_norm
+- tail_span_norm
+categorical_attribute_order:
+- engine_count
+- body_size_group
+- body_type
+reasoning_active_attributes:
+- length_norm
+- wingspan_norm
+- wingspan_to_length_ratio_norm
+- fuselage_width_norm
+- wing_sweep_norm
+- tail_span_norm
+- engine_count
+- body_size_group
+- body_type
+reasoning_inactive_attributes: []
+attributes:
+  length_norm:
+    classes:
+      Airbus_A220:
+        mean: 0.123687281
+        lower: 0.123687281
+        upper: 0.123687281
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.9
+      Airbus_A320:
+        mean: 0.134772462
+        lower: 0.010268378
+        upper: 0.259276546
+        variance: 0.005167089
+        valid: true
+        source_reliability: 0.9
+      Airbus_A330:
+        mean: 0.649708285
+        lower: 0.593232205
+        upper: 0.706184364
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.9
+      Boeing737:
+        mean: 0.101633606
+        lower: 0.0
+        upper: 0.203267211
+        variance: 0.00344313
+        valid: true
+        source_reliability: 0.9
+      Boeing747:
+        mean: 0.934772462
+        lower: 0.869544924
+        upper: 1.0
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.9
+      Boeing767:
+        mean: 0.502683781
+        lower: 0.502683781
+        upper: 0.502683781
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.9
+      Boeing777:
+        mean: 0.826021004
+        lower: 0.70781797
+        upper: 0.944224037
+        variance: 0.004657319
+        valid: true
+        source_reliability: 0.9
+  wingspan_norm:
+    classes:
+      Airbus_A220:
+        mean: 0.15718979
+        lower: 0.15718979
+        upper: 0.15718979
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.9
+      Airbus_A320:
+        mean: 0.17487996
+        lower: 0.17487996
+        upper: 0.17487996
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.9
+      Airbus_A330:
+        mean: 0.840788476
+        lower: 0.794035886
+        upper: 0.887541066
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.9
+      Boeing737:
+        mean: 0.088703563
+        lower: 0.0
+        upper: 0.177407127
+        variance: 0.002622774
+        valid: true
+        source_reliability: 0.9
+      Boeing747:
+        mean: 0.949330301
+        lower: 0.898660601
+        upper: 1.0
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.9
+      Boeing767:
+        mean: 0.514404852
+        lower: 0.472327521
+        upper: 0.556482183
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.9
+      Boeing777:
+        mean: 0.85885772
+        lower: 0.809957038
+        upper: 0.907758403
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.9
+  wingspan_to_length_ratio_norm:
+    classes:
+      Airbus_A220:
+        mean: 0.429355079
+        lower: 0.429355079
+        upper: 0.429355079
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.85
+      Airbus_A320:
+        mean: 0.520617134
+        lower: 0.041234268
+        upper: 1.0
+        variance: 0.076602644
+        valid: true
+        source_reliability: 0.85
+      Airbus_A330:
+        mean: 0.728826182
+        lower: 0.581495049
+        upper: 0.876157316
+        variance: 0.007235488
+        valid: true
+        source_reliability: 0.85
+      Boeing737:
+        mean: 0.429298371
+        lower: 0.0
+        upper: 0.858596742
+        variance: 0.061432364
+        valid: true
+        source_reliability: 0.85
+      Boeing747:
+        mean: 0.4212723
+        lower: 0.394301981
+        upper: 0.448242619
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.85
+      Boeing767:
+        mean: 0.388459168
+        lower: 0.27388824
+        upper: 0.503030097
+        variance: 0.004375499
+        valid: true
+        source_reliability: 0.85
+      Boeing777:
+        mean: 0.580899616
+        lower: 0.317292534
+        upper: 0.844506697
+        variance: 0.023162898
+        valid: true
+        source_reliability: 0.85
+  fuselage_width_norm:
+    classes:
+      Airbus_A220:
+        mean: 0.0
+        lower: 0.0
+        upper: 0.0
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.3
+      Airbus_A320:
+        mean: 0.15
+        lower: 0.15
+        upper: 0.15
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.3
+      Airbus_A330:
+        mean: 0.713333333
+        lower: 0.713333333
+        upper: 0.713333333
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.3
+      Boeing737:
+        mean: 0.086666667
+        lower: 0.086666667
+        upper: 0.086666667
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.3
+      Boeing747:
+        mean: 1.0
+        lower: 1.0
+        upper: 1.0
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.3
+      Boeing767:
+        mean: 0.51
+        lower: 0.51
+        upper: 0.51
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.3
+      Boeing777:
+        mean: 0.9
+        lower: 0.9
+        upper: 0.9
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.3
+  wing_sweep_norm:
+    classes:
+      Airbus_A220:
+        mean: 0.0
+        lower: 0.0
+        upper: 0.0
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.7
+      Airbus_A320:
+        mean: 0.0
+        lower: 0.0
+        upper: 0.0
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.7
+      Airbus_A330:
+        mean: 0.376
+        lower: 0.376
+        upper: 0.376
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.7
+      Boeing737:
+        mean: 0.0
+        lower: 0.0
+        upper: 0.0
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.7
+      Boeing747:
+        mean: 1.0
+        lower: 1.0
+        upper: 1.0
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.7
+      Boeing767:
+        mean: 0.52
+        lower: 0.52
+        upper: 0.52
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.7
+      Boeing777:
+        mean: 0.528
+        lower: 0.528
+        upper: 0.528
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.7
+  tail_span_norm:
+    classes:
+      Airbus_A220:
+        mean: 0.35042735
+        lower: 0.35042735
+        upper: 0.35042735
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.6
+      Airbus_A320:
+        mean: 0.347765363
+        lower: 0.347765363
+        upper: 0.347765363
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.6
+      Airbus_A330:
+        mean: 0.312424855
+        lower: 0.303125
+        upper: 0.32172471
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.6
+      Boeing737:
+        mean: 0.41973607
+        lower: 0.399721448
+        upper: 0.439750693
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.6
+      Boeing747:
+        mean: 0.33264868
+        lower: 0.321256392
+        upper: 0.344040968
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.6
+      Boeing767:
+        mean: 0.378619245
+        lower: 0.365815324
+        upper: 0.391423166
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.6
+      Boeing777:
+        mean: 0.342804698
+        lower: 0.332253086
+        upper: 0.353356311
+        variance: 0.0025
+        valid: true
+        source_reliability: 0.6
+  engine_count:
+    categories:
+    - 2
+    - 4
+    - other
+    classes:
+      Airbus_A220:
+        category_index: 0
+        valid: true
+        source_reliability: 0.7
+      Airbus_A320:
+        category_index: 0
+        valid: true
+        source_reliability: 0.7
+      Airbus_A330:
+        category_index: 0
+        valid: true
+        source_reliability: 0.7
+      Boeing737:
+        category_index: 0
+        valid: true
+        source_reliability: 0.7
+      Boeing747:
+        category_index: 1
+        valid: true
+        source_reliability: 0.7
+      Boeing767:
+        category_index: 0
+        valid: true
+        source_reliability: 0.7
+      Boeing777:
+        category_index: 0
+        valid: true
+        source_reliability: 0.7
+  body_size_group:
+    categories:
+    - small
+    - medium
+    - large
+    classes:
+      Airbus_A220:
+        category_index: 0
+        valid: true
+        source_reliability: 0.8
+      Airbus_A320:
+        category_index: 0
+        valid: true
+        source_reliability: 0.8
+      Airbus_A330:
+        category_index: 1
+        valid: true
+        source_reliability: 0.8
+      Boeing737:
+        category_index: 0
+        valid: true
+        source_reliability: 0.8
+      Boeing747:
+        category_index: 2
+        valid: true
+        source_reliability: 0.8
+      Boeing767:
+        category_index: 1
+        valid: true
+        source_reliability: 0.8
+      Boeing777:
+        category_index: 2
+        valid: true
+        source_reliability: 0.8
+  body_type:
+    categories:
+    - narrow_body
+    - wide_body
+    - other
+    classes:
+      Airbus_A220:
+        category_index: 0
+        valid: true
+        source_reliability: 0.7
+      Airbus_A320:
+        category_index: 0
+        valid: true
+        source_reliability: 0.7
+      Airbus_A330:
+        category_index: 1
+        valid: true
+        source_reliability: 0.7
+      Boeing737:
+        category_index: 0
+        valid: true
+        source_reliability: 0.7
+      Boeing747:
+        category_index: 1
+        valid: true
+        source_reliability: 0.7
+      Boeing767:
+        category_index: 1
+        valid: true
+        source_reliability: 0.7
+      Boeing777:
+        category_index: 1
+        valid: true
+        source_reliability: 0.7
