@@ -91,6 +91,7 @@ python -m scripts.evaluate --checkpoint results/best_saved.pt --split val --outp
 ```
 
 ## Rebuttal Experiment
+To further validate the proposed method and address the reviewers' concerns, we conduct four additional experiments investigating physical attribute correlations, the effectiveness of attribute supervision and geometric priors, and the reliability of attribute-based physical reasoning.
 
 - **[R1-P3: Physical attribute correlations](#r1-p3)** — Incorporate family-specific covariance matrices into probabilistic attribute matching to investigate the impact of correlations among continuous physical attributes.
 
