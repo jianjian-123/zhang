@@ -14,7 +14,7 @@ python -m pip install -r requirements.txt
 
 Training and evaluation default to CUDA. Use `cpu` for the shell scripts or `--device cpu` for the Python commands on a CPU-only machine.
 
-## Data Preprocessing
+## Data Preparation
 
 Place the prepared data under `datasets/data/`. This project uses the subset of FAIR-CSAR. [FAIR-CSAR-V1.0 dataset](https://doi.org/10.57760/sciencedb.radars.00019)
 
