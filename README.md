@@ -92,6 +92,15 @@ python -m scripts.evaluate --checkpoint results/best_saved.pt --split val --outp
 
 ## Rebuttal Experiment
 
+- **[R1-P3: Physical attribute correlations](#r1-p3)** — Incorporate family-specific covariance matrices into probabilistic attribute matching to investigate the impact of correlations among continuous physical attributes.
+
+- **[R2-P1: Effectiveness of attribute supervision](#r2-p1-attribute)** — Randomly shuffle attribute-class correspondences to assess the contribution of correct attribute supervision.
+
+- **[R2-P1: Effectiveness of the geometric prior](#r2-p1-spatial)** — Replace the proposed geometric prior with centered Gaussian and bounding rectangle priors to evaluate its effectiveness against simpler spatial priors.
+
+- **[R3-P3: Reliability of physical reasoning](#r3-p3)** — Evaluate the prediction accuracy of continuous and discrete attributes to assess the reliability of attribute predictions underlying the physical reasoning mechanism.
+
+
 Run all five checkpoint evaluations or select an experiment group.
 
 ```bash
@@ -102,19 +111,13 @@ python rebuttal_experiments/evaluate_metrics.py R2-P1
 Place the checkpoints at the following project-relative paths.
 
 | Group | Evaluation | Checkpoint | Test Macro-F1 |
-| --- | --- | --- |  ---: |
-| R1-P3 Attribute correlations| Physical attribute correlations | `rebuttal_experiments/R1-P3/uniform_multivariate.pt` | 58.44% |
-| R2-P1 Effectiveness | Shuffled attribute-class correspondences | `rebuttal_experiments/R2-P1/attribute_shuffle.pt` | 56.08% |
-| R2-P1 trivial spatial prior| Centered Gaussian prior | `rebuttal_experiments/R2-P1/center_gaussian.pt` | 58.58% |
-| R2-P1 trivial spatial prior| Rectangle prior | `rebuttal_experiments/R2-P1/rectangle.pt` | 57.86% |
-| R3-P3 Physical Reasoning| Attribute accuracy| `results/best_saved.pt` | 58.80% |
+| --- | --- | --- | ---: |
+| <a id="r1-p3"></a> R1-P3 Attribute correlations | Physical attribute correlations | `rebuttal_experiments/R1-P3/uniform_multivariate.pt` | 58.44% |
+| <a id="r2-p1-attribute"></a> R2-P1 Effectiveness | Shuffled attribute-class correspondences | `rebuttal_experiments/R2-P1/attribute_shuffle.pt` | 56.08% |
+| <a id="r2-p1-spatial"></a> R2-P1 Trivial spatial prior | Centered Gaussian prior | `rebuttal_experiments/R2-P1/center_gaussian.pt` | 58.58% |
+| R2-P1 Trivial spatial prior | Rectangle prior | `rebuttal_experiments/R2-P1/rectangle.pt` | 57.86% |
+| <a id="r3-p3"></a> R3-P3 Physical Reasoning | Attribute accuracy | `results/best_saved.pt` | 58.80% |
 
-R1-P3 incorporate family-specific covariance matrices into probabilistic attribute matching to investigate the impact of correlations among continuous physical attributes. 
-
-R2-P1 randomly shuffle attribute-class correspondences to assess the contribution of correct attribute supervision. 
-R2-P1 replace the proposed geometric prior with centered Gaussian and bounding rectangle priors to evaluate its effectiveness against simpler spatial priors.
-
-R3-P3 evaluate the prediction accuracy of continuous and discrete attributes to assess the reliability of attribute predictions underlying the physical reasoning mechanism.
 
 Each experiment group stores `metrics.csv` and one `<experiment_name>_predictions.csv` per evaluated checkpoint in its directory. The `pred_final` column contains the final aircraft prediction. R3-P3 also writes `attribute_metrics.csv`, which scores continuous and categorical predictions against the true aircraft family's prototypes.
 
