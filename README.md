@@ -58,7 +58,7 @@ The seven `<class>` directory names are `Airbus_A220`, `Airbus_A320`, `Airbus_A3
 - By default, the model is initialized with ImageNet-1K pretrained ViT-B/16 weights, stored at `datasets/data/torch/hub/checkpoints/vit_b_16-c867db91.pth`. [ViT-B/16 initialization weights](https://download.pytorch.org/models/vit_b_16-c867db91.pth)
 
 
-## Train
+## Training
 
 ```bash
 bash train.sh      # CUDA
@@ -73,7 +73,7 @@ Each run writes `config.yaml`, `best.pt`, `history.json`, `metrics.csv`, `train_
 python -m scripts.train --config configs/default.yaml --run-name train_custom --device cuda --final-evaluation
 ```
 
-## Evaluate
+## Evaluation
 
 Use the default saved checkpoint or pass the checkpoint and effective configuration from a training run. Replace `train_YYYYMMDD_HHMMSS` with the actual run directory.
 
@@ -84,6 +84,10 @@ bash evaluate.sh results/train_YYYYMMDD_HHMMSS/best.pt results/train_YYYYMMDD_HH
 
 The default command uses `results/best_saved.pt` and evaluates the full test split. It writes `metrics.json`, `predictions.csv`, `logits.npz`, and `debug_evidence.json` under `results/evaluation_YYYYMMDD_HHMMSS/test/`. The terminal summary includes per-class F1, Macro-F1, balanced accuracy, overall accuracy, and Cohen's kappa.
 
+`debug_evidence.json` records 20 cases where incorporating knowledge corrected the visual model’s prediction, along with attribute-level scores for inspecting each decision. 
+
+`logits.npz` stores the ground-truth labels and class scores before and after knowledge fusion for all 1,904 test samples, enabling prediction comparisons and metric computation.
+
 For validation or a custom output directory, call the Python evaluator directly.
 
 ```bash
@@ -91,7 +95,7 @@ python -m scripts.evaluate --checkpoint results/best_saved.pt --split val --outp
 ```
 
 ## Rebuttal Experiment
-To further validate the proposed method and address the reviewers' concerns, we conduct four additional experiments investigating physical attribute correlations, the effectiveness of attribute supervision and geometric priors, and the reliability of attribute-based physical reasoning.
+To further validate the proposed method and address the reviewers' concerns, we conduct four additional experiments investigating physical attribute correlations, the effectiveness of attribute supervision and geometric priors, and the reliability of attribute-based physical reasoning. In the experiment identifiers, **R** and **P** denote the reviewer number and the paragraph number in the corresponding review, respectively (e.g., R1-P3 refers to Paragraph 3 of Reviewer 1's comments).
 
 - **[R1-P3: Physical attribute correlations](#r1-p3)** — Incorporate family-specific covariance matrices into probabilistic attribute matching to investigate the impact of correlations among continuous physical attributes.
 
@@ -102,16 +106,19 @@ To further validate the proposed method and address the reviewers' concerns, we 
 - **[R3-P3: Reliability of physical reasoning](#r3-p3)** — Evaluate the prediction accuracy of continuous and discrete attributes to assess the reliability of attribute predictions underlying the physical reasoning mechanism.
 
 
-Run all five checkpoint evaluations or select an experiment group.
+Run all five checkpoint evaluations by default, or specify an experiment group (`R1-P3`, `R2-P1`, or `R3-P3`) as a command-line argument to evaluate the corresponding experiments.
 
 ```bash
+# Evaluate all experiments
 python rebuttal_experiments/evaluate_metrics.py
+
+# Evaluate a specific experiment group
 python rebuttal_experiments/evaluate_metrics.py R2-P1
 ```
 
 Place the checkpoints at the following project-relative paths.
 
-| Group | Evaluation | Checkpoint | Test Macro-F1 |
+| Group | Experiment setting | Checkpoint | Test Macro-F1 |
 | --- | --- | --- | ---: |
 | <a id="r1-p3"></a> R1-P3 Attribute correlations | Physical attribute correlations | `rebuttal_experiments/R1-P3/uniform_multivariate.pt` | 58.44% |
 | <a id="r2-p1-attribute"></a> R2-P1 Effectiveness | Shuffled attribute-class correspondences | `rebuttal_experiments/R2-P1/attribute_shuffle.pt` | 56.08% |
@@ -120,15 +127,17 @@ Place the checkpoints at the following project-relative paths.
 | <a id="r3-p3"></a> R3-P3 Physical Reasoning | Attribute accuracy | `results/best_saved.pt` | 58.80% |
 
 
-Each experiment group stores `metrics.csv` and one `<experiment_name>_predictions.csv` per evaluated checkpoint in its directory. The `pred_final` column contains the final aircraft prediction. R3-P3 also writes `attribute_metrics.csv`, which scores continuous and categorical predictions against the true aircraft family's prototypes.
+Each experiment group stores `metrics.csv` and one `<experiment_name>_predictions.csv` in its directory. The `pred_final` column contains the final aircraft prediction. 
 
-To print the R3-P3 attribute scores without replacing its CSV files, run the command below. Use `--attribute-method interval` to score against the prototype intervals.
+R3-P3 also writes `attribute_metrics.csv`, which scores continuous and categorical predictions against the true aircraft family's prototypes. To print the R3-P3 attribute scores without replacing its CSV files, run the command below. Use `--attribute-method interval` to score against the prototype intervals.
 
 ```bash
 python rebuttal_experiments/evaluate_metrics.py R3-P3 --attribute-method strict-0.15 --dry-run
 ```
 
 ## Rebuttal Citation List
+
+All references cited in our rebuttal are listed below.
 
 - **FAIR-CSAR dataset.** Y. Wu et al. “FAIR-CSAR: A Benchmark Dataset for Fine-Grained Object Detection and Recognition Based on Single-Look Complex SAR Images.” *IEEE Transactions on Geoscience and Remote Sensing*, vol. 63, pp. 1–22, 2025. [Paper DOI](https://doi.org/10.1109/TGRS.2024.3519891) · [Dataset DOI](https://doi.org/10.57760/sciencedb.radars.00019)
 - D. Huynh and E. Elhamifar. “Fine-Grained Generalized Zero-Shot Learning via Dense Attribute-Based Attention.” *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, pp. 4482–4492, 2020. [DOI](https://doi.org/10.1109/CVPR42600.2020.00454) · [Open-access PDF](https://openaccess.thecvf.com/content_CVPR_2020/papers/Huynh_Fine-Grained_Generalized_Zero-Shot_Learning_via_Dense_Attribute-Based_Attention_CVPR_2020_paper.pdf)
