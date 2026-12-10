@@ -118,13 +118,55 @@ python rebuttal_experiments/evaluate_metrics.py R2-P1
 
 Place the checkpoints at the following project-relative paths.
 
-| Group | Experiment setting | Checkpoint | Test Macro-F1 |
+<table>
+  <thead>
+    <tr>
+      <th>Group</th>
+      <th>Experiment setting</th>
+      <th>Checkpoint</th>
+      <th>Test Macro-F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="r1-p3"></a>R1-P3 Attribute correlations</td>
+      <td>Physical attribute correlations</td>
+      <td><code>rebuttal_experiments/R1-P3/uniform_multivariate.pt</code></td>
+      <td>58.44%</td>
+    </tr>
+    <tr>
+      <td><a id="r2-p1-attribute"></a>R2-P1 Effectiveness</td>
+      <td>Shuffled attribute-class correspondences</td>
+      <td><code>rebuttal_experiments/R2-P1/attribute_shuffle.pt</code></td>
+      <td>56.08%</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><a id="r2-p1-spatial"></a>R2-P1 Trivial spatial prior</td>
+      <td>Centered Gaussian prior</td>
+      <td><code>rebuttal_experiments/R2-P1/center_gaussian.pt</code></td>
+      <td>58.58%</td>
+    </tr>
+    <tr>
+      <td>Rectangle prior</td>
+      <td><code>rebuttal_experiments/R2-P1/rectangle.pt</code></td>
+      <td>57.86%</td>
+    </tr>
+    <tr>
+      <td><a id="r3-p3"></a>R3-P3 Physical Reasoning</td>
+      <td>Attribute accuracy</td>
+      <td><code>results/best_saved.pt</code></td>
+      <td>58.80%</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- | Group | Experiment setting | Checkpoint | Test Macro-F1 |
 | --- | --- | --- | ---: |
 | <a id="r1-p3"></a> R1-P3 Attribute correlations | Physical attribute correlations | `rebuttal_experiments/R1-P3/uniform_multivariate.pt` | 58.44% |
 | <a id="r2-p1-attribute"></a> R2-P1 Effectiveness | Shuffled attribute-class correspondences | `rebuttal_experiments/R2-P1/attribute_shuffle.pt` | 56.08% |
 | <a id="r2-p1-spatial"></a> R2-P1 Trivial spatial prior | Centered Gaussian prior | `rebuttal_experiments/R2-P1/center_gaussian.pt` | 58.58% |
 | R2-P1 Trivial spatial prior | Rectangle prior | `rebuttal_experiments/R2-P1/rectangle.pt` | 57.86% |
-| <a id="r3-p3"></a> R3-P3 Physical Reasoning | Attribute accuracy | `results/best_saved.pt` | 58.80% |
+| <a id="r3-p3"></a> R3-P3 Physical Reasoning | Attribute accuracy | `results/best_saved.pt` | 58.80% | -->
 
 
 Each experiment group stores `metrics.csv` and one `<experiment_name>_predictions.csv` in its directory. The `pred_final` column contains the final aircraft prediction. 
